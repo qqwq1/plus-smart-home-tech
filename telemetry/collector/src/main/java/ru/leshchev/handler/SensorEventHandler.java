@@ -26,7 +26,7 @@ public class SensorEventHandler {
         this.eventProducer = eventProducer;
     }
 
-    public void handle(SensorEventDto event){
+    public void handle(SensorEventDto event) {
         var mapper = mappers.get(event.getClass());
         if (mapper == null) {
             throw new IllegalArgumentException("Не найден маппер для " + event.getType());
