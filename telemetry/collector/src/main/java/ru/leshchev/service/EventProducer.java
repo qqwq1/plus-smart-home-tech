@@ -27,6 +27,8 @@ public class EventProducer {
     public void sendSensorEvent(SensorEventAvro event) {
         var record = new ProducerRecord<String, SpecificRecord>(
                 sensorsTopic,
+                null,
+                event.getTimestamp().toEpochMilli(),
                 event.getHubId(),
                 event
         );
@@ -42,6 +44,8 @@ public class EventProducer {
     public void sendHubEvent(HubEventAvro event) {
         var record = new ProducerRecord<String, SpecificRecord>(
                 hubsTopic,
+                null,
+                event.getTimestamp().toEpochMilli(),
                 event.getHubId(),
                 event
         );

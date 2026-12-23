@@ -1,6 +1,7 @@
 package ru.leshchev.kafka.serializer;
 
 
+import org.apache.avro.Schema;
 import org.apache.avro.io.BinaryEncoder;
 import org.apache.avro.io.DatumWriter;
 import org.apache.avro.io.EncoderFactory;
@@ -11,8 +12,13 @@ import org.apache.kafka.common.serialization.Serializer;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class AvroSerializer implements Serializer<SpecificRecord> {
+
+    private final Map<Schema, DatumWriter<SpecificRecord>> writers =
+            new ConcurrentHashMap<>();
 
     @Override
     public byte[] serialize(String topic, SpecificRecord data) {
@@ -23,7 +29,10 @@ public class AvroSerializer implements Serializer<SpecificRecord> {
 
         try {
             ByteArrayOutputStream output = new ByteArrayOutputStream();
-            DatumWriter<SpecificRecord> writer = new SpecificDatumWriter<>(data.getSchema());
+            DatumWriter<SpecificRecord> writer = writers.computeIfAbsent(
+                    data.getSchema(),
+                    SpecificDatumWriter::new
+            );
             BinaryEncoder encoder = EncoderFactory.get().binaryEncoder(output, null);
 
             writer.write(data, encoder);
