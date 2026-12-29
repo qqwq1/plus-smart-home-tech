@@ -1,9 +1,9 @@
-package ru.leshchev.mapper.hub;
+package ru.leshchev.mapper.hub.dto;
 
 import org.apache.avro.specific.SpecificRecord;
 import ru.leshchev.dto.hub.HubEventDto;
 
-public interface HubEventMapper<T extends HubEventDto> {
+public interface HubEventDtoMapper<T extends HubEventDto> {
     Class<T> getSupportedType();
 
     SpecificRecord mapPayload(T event);

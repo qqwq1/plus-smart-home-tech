@@ -1,4 +1,4 @@
-package ru.leshchev.mapper.hub;
+package ru.leshchev.mapper.hub.dto;
 
 import org.springframework.stereotype.Component;
 import ru.leshchev.dto.hub.DeviceActionDto;
@@ -7,7 +7,7 @@ import ru.leshchev.dto.hub.ScenarioConditionDto;
 import ru.yandex.practicum.kafka.telemetry.event.*;
 
 @Component
-public class ScenarioAddedEventMapper implements HubEventMapper<ScenarioAddedEventDto> {
+public class ScenarioAddedEventDtoMapper implements HubEventDtoMapper<ScenarioAddedEventDto> {
     @Override
     public Class<ScenarioAddedEventDto> getSupportedType() {
         return ScenarioAddedEventDto.class;

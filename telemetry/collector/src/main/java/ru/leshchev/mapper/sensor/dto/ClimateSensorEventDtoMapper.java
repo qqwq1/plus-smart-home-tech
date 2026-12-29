@@ -1,11 +1,11 @@
-package ru.leshchev.mapper.sensor;
+package ru.leshchev.mapper.sensor.dto;
 
 import org.springframework.stereotype.Component;
 import ru.leshchev.dto.sensor.ClimateSensorEventDto;
 import ru.yandex.practicum.kafka.telemetry.event.ClimateSensorAvro;
 
 @Component
-public class ClimateSensorEventMapper implements SensorEventMapper<ClimateSensorEventDto> {
+public class ClimateSensorEventDtoMapper implements SensorEventDtoMapper<ClimateSensorEventDto> {
     @Override
     public Class<ClimateSensorEventDto> getSupportedType() {
         return ClimateSensorEventDto.class;
