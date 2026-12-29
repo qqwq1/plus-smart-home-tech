@@ -1,9 +1,9 @@
-package ru.leshchev.mapper.sensor;
+package ru.leshchev.mapper.sensor.dto;
 
 import org.apache.avro.specific.SpecificRecord;
 import ru.leshchev.dto.sensor.SensorEventDto;
 
-public interface SensorEventMapper<T extends SensorEventDto> {
+public interface SensorEventDtoMapper<T extends SensorEventDto> {
     Class<T> getSupportedType();
 
     SpecificRecord mapPayload(T event);

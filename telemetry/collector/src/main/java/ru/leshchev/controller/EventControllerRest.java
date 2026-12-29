@@ -16,7 +16,7 @@ import ru.leshchev.handler.SensorEventHandler;
 @RestController
 @RequestMapping(value = "/events", consumes = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
-public class EventController {
+public class EventControllerRest {
     private final SensorEventHandler sensorEventHandler;
     private final HubEventHandler hubEventHandler;
 

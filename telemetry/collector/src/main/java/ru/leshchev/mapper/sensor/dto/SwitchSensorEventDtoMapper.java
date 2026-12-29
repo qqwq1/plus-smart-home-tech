@@ -1,11 +1,11 @@
-package ru.leshchev.mapper.sensor;
+package ru.leshchev.mapper.sensor.dto;
 
 import org.springframework.stereotype.Component;
 import ru.leshchev.dto.sensor.SwitchSensorEventDto;
 import ru.yandex.practicum.kafka.telemetry.event.SwitchSensorAvro;
 
 @Component
-public class SwitchSensorEventMapper implements SensorEventMapper<SwitchSensorEventDto> {
+public class SwitchSensorEventDtoMapper implements SensorEventDtoMapper<SwitchSensorEventDto> {
     @Override
     public Class<SwitchSensorEventDto> getSupportedType() {
         return SwitchSensorEventDto.class;

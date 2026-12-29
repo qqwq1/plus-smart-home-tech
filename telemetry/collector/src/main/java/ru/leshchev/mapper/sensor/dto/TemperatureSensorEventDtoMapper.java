@@ -1,11 +1,11 @@
-package ru.leshchev.mapper.sensor;
+package ru.leshchev.mapper.sensor.dto;
 
 import org.springframework.stereotype.Component;
 import ru.leshchev.dto.sensor.TemperatureSensorEventDto;
 import ru.yandex.practicum.kafka.telemetry.event.TemperatureSensorAvro;
 
 @Component
-public class TemperatureSensorEventMapper implements SensorEventMapper<TemperatureSensorEventDto> {
+public class TemperatureSensorEventDtoMapper implements SensorEventDtoMapper<TemperatureSensorEventDto> {
 
 
     @Override

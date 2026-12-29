@@ -1,11 +1,11 @@
-package ru.leshchev.mapper.hub;
+package ru.leshchev.mapper.hub.dto;
 
 import org.springframework.stereotype.Component;
 import ru.leshchev.dto.hub.ScenarioRemovedEventDto;
 import ru.yandex.practicum.kafka.telemetry.event.ScenarioRemovedEventAvro;
 
 @Component
-public class ScenarioRemovedEventMapper implements HubEventMapper<ScenarioRemovedEventDto> {
+public class ScenarioRemovedEventDtoMapper implements HubEventDtoMapper<ScenarioRemovedEventDto> {
     @Override
     public Class<ScenarioRemovedEventDto> getSupportedType() {
         return ScenarioRemovedEventDto.class;
